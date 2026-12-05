@@ -1,0 +1,85 @@
+### 1. Yeni Ürün Ekle
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "sku": "KB-LOGI-001",
+  "name": "Logitech MX Keys",
+  "price": 3499.90,
+  "stockQuantity": 15
+}
+
+### 2. Tüm Ürünleri Listele
+GET http://localhost:8080/api/products
+
+### 3. ID ile Tek Ürün Getir
+GET http://localhost:8080/api/products/1
+
+### 4. Stok Düş (15 -> 10 olmalı, 200 OK)
+PATCH http://localhost:8080/api/products/1/stock
+Content-Type: application/json
+
+{
+  "change": -5
+}
+
+### 5. Yetersiz Stok Testi (400 Bad Request JSON dönmeli)
+PATCH http://localhost:8080/api/products/1/stock
+Content-Type: application/json
+
+{
+  "change": -999
+}
+
+### 6. Olmayan Ürün Testi (404 Not Found JSON dönmeli)
+GET http://localhost:8080/api/products/999
+
+### 7. Ürünü Sil (204 No Content dönmeli)
+DELETE http://localhost:8080/api/products/2
+
+### 8. Stok Artır (+10 -> IN kaydı düşer)
+PATCH http://localhost:8080/api/products/3/stock
+Content-Type: application/json
+
+{
+  "change": 10
+}
+
+### 9. Stok Düş (-4 -> OUT kaydı düşer)
+PATCH http://localhost:8080/api/products/3/stock
+Content-Type: application/json
+
+{
+  "change": -4
+}
+
+### 10. Ürünün Stok Hareket Geçmişini Gör
+GET http://localhost:8080/api/products/3/movements
+
+### 11. İkinci Ürün Ekle
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "sku": "MS-LOGI-002",
+  "name": "Logitech MX Master 3S",
+  "price": 2899.90,
+  "stockQuantity": 20
+}
+
+### 12. Üçüncü Ürün Ekle
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{
+  "sku": "MON-DELL-001",
+  "name": "Dell UltraSharp 27",
+  "price": 14500.00,
+  "stockQuantity": 8
+}
+
+### 13. Sayfalama ve Fiyata Göre Artan Sıralama (İlk sayfa, 2 ürün)
+GET http://localhost:8080/api/products?page=0&size=2&sort=price,asc
+
+### 14. İsme Göre Arama (Sadece Logitech ürünleri gelmeli)
+GET http://localhost:8080/api/products?name=logi
